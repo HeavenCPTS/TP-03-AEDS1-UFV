@@ -991,4 +991,14 @@ ID: 80  | Nome: Slowbro      | Tipo: Agua      | Poder: 99  |
 ID: 89  | Nome: Muk          | Tipo: Veneno    | Poder: 99  |
 ID: 93  | Nome: Haunter      | Tipo: Fantasma  | Poder: 99  |
 ID: 126 | Nome: Magmar       | Tipo: Fogo      | Poder: 99  |
-ID: 132 | Nome: Ditto       
+ID: 132 | Nome: Ditto        | Tipo: Normal    | Poder: 99  |
+ID: 151 | Nome: Mew          | Tipo: Psiquico  | Poder: 99  |
+ID: 2   | Nome: Ivysaur      | Tipo: Planta    | Poder: 100 |
+ID: 16  | Nome: Pidgey       | Tipo: Voador    | Poder: 100 |
+ID: 16  | Nome: Pidgey       | Tipo: Voador    | Poder: 100 |
+ID: 51  | Nome: Dugtrio      | Tipo: Terra     | Poder: 100 |
+ID: 63  | Nome: Abra         | Tipo: Psiquico  | Poder: 100 |
+ID: 64  | Nome: Kadabra      | Tipo: Psiquico  | Poder: 100 |
+ID: 72  | Nome: Tentacool    | Tipo: Agua      | Poder: 100 |
+ID: 106 | Nome: Hitmonlee    | Tipo: Lutador   | Poder: 100 |
+ID: 121 | Nome: Starmie      | Tipo: Agua      | Poder: 100 |

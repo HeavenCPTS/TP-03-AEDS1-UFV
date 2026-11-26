@@ -270,7 +270,7 @@ int main(){
         }
         ImprimeMetricas(name_sort,movdef,compdef,movdes,compdes,(float)tempo_total/(float)CLOCKS_PER_SEC);
     }
-    printf("//Programa bem sucedido..");
+    printf("\n\nPrograma bem sucedido..");
     EncerrarPrograma();
     fclose(saida_sofisticado);
     fclose(saida_simples);
