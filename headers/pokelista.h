@@ -2,6 +2,7 @@
 #define POKELISTA_H
 
 #include "pokemon.h"
+#include <stdlib.h>
 
 
 typedef struct {
@@ -9,7 +10,7 @@ typedef struct {
     int Ultimo, MaxTam;
 } PokeLista;
 
-void InicializaLista(PokeLista *Lista, int n);// Inicializa a celula cabeça da lista encadeada
+int InicializaLista(PokeLista *Lista, int n);// Inicializa a celula cabeça da lista encadeada
 void InserePokemon(PokeLista *Lista, TipoPokemon *pokemon);// Insere o Pokemon ao final da lista
 TipoPokemon *BuscaPokemon(PokeLista *Lista, int x); // Recebe uma PokeLista e retorna o endereco do pokemon no indice x
 void ImprimeLista(PokeLista *Lista); // Imprime a lista de pokemons na tela

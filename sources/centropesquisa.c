@@ -1,10 +1,18 @@
 #include "centropesquisa.h"
 
 //Inicializacao
-void InicializaCP(CentroPesquisa *Pokecenter, int n) {
-    InicializaLista(&Pokecenter->Simples, n);
-    InicializaLista(&Pokecenter->Sofisticado, n);
-    return;
+int InicializaCP(CentroPesquisa *Pokecenter, int n) {
+    if(InicializaLista(&Pokecenter->Simples, n)){
+        LiberaListaCP(Pokecenter);
+        return 1;
+    }
+    
+    if(InicializaLista(&Pokecenter->Sofisticado, n)){
+        LiberaListaCP(Pokecenter);
+        return 1;
+    }
+    
+    return 0;
 }
 
 //Insersão ao final
@@ -23,7 +31,7 @@ void LiberaListaCP(CentroPesquisa *Pokecenter){
 //      se ((poder a > poder b) ou (poder a == poder b E numero a > numero b)) entao faz a troca.
 //      Mas atrapalharia a contagem exata de movimentacoes e comparacoes. (Algoritmos de ordenação)
 
-void BubbleSort(CentroPesquisa *Pokecenter, int n, long int*movdef, long int*compdef, long int*movdes, long int*compdes, clock_t *tempototal){
+void BubbleSort(CentroPesquisa *Pokecenter, int n, long long int*movdef, long long int*compdef, long long int*movdes, long long int*compdes, clock_t *tempototal){
     clock_t tempo = clock();
     int i,j; 
     TipoPokemon aux;
@@ -51,7 +59,7 @@ void BubbleSort(CentroPesquisa *Pokecenter, int n, long int*movdef, long int*com
     *tempototal = clock() - tempo;
 }
 
-void SelectionSort(CentroPesquisa *Pokecenter, int n, long int*movdef, long int*compdef, long int*movdes, long int*compdes, clock_t *tempototal){
+void SelectionSort(CentroPesquisa *Pokecenter, int n, long long int*movdef, long long int*compdef, long long int*compdes, clock_t *tempototal){
     clock_t tempo = clock();
     int i,j;
     TipoPokemon aux;
@@ -82,7 +90,7 @@ void SelectionSort(CentroPesquisa *Pokecenter, int n, long int*movdef, long int*
     *tempototal = clock() - tempo;
 }
 
-void ShellSort(CentroPesquisa *Pokecenter, int n, long int*movdef, long int*compdef, long int*movdes, long int*compdes, clock_t *tempototal){
+void ShellSort(CentroPesquisa *Pokecenter, int n, long long int*movdef, long long int*compdef, long long int*movdes, long long int*compdes, clock_t *tempototal){
     clock_t tempo = clock();
     int i,j;
     int h=1;
@@ -136,7 +144,7 @@ void ShellSort(CentroPesquisa *Pokecenter, int n, long int*movdef, long int*comp
 }
 
 // funcoes do QuickSort
-void Particao(int esq, int dir, int *i, int *j, CentroPesquisa *Pokecenter, long int*movdef, long int*compdef, long int*movdes, long int*compdes){
+void Particao(int esq, int dir, int *i, int *j, CentroPesquisa *Pokecenter, long long int*movdef, long long int*compdef, long long int*movdes, long long int*compdes){
     TipoPokemon pivo, aux;
     int poder_pivo, numero_pivo;
     *i=esq;
@@ -203,7 +211,7 @@ void Particao(int esq, int dir, int *i, int *j, CentroPesquisa *Pokecenter, long
 
 }
 
-void Ordena(int esq, int dir, CentroPesquisa *Pokecenter, long int*movdef, long int*compdef, long int*movdes, long int*compdes){
+void Ordena(int esq, int dir, CentroPesquisa *Pokecenter, long long int*movdef, long long int*compdef, long long int*movdes, long long int*compdes){
     int i,j;
     if (esq >= dir) return; // evita chamar particao para subvetores de 1/0 elementos
     Particao(esq, dir, &i, &j, Pokecenter, movdef, compdef, movdes, compdes);
@@ -211,7 +219,7 @@ void Ordena(int esq, int dir, CentroPesquisa *Pokecenter, long int*movdef, long 
     if (i < dir) Ordena(i, dir, Pokecenter, movdef, compdef, movdes, compdes);
 }
 
-void QuickSort(CentroPesquisa *Pokecenter, int n, long int*movdef, long int*compdef, long int*movdes, long int*compdes, clock_t *tempototal){
+void QuickSort(CentroPesquisa *Pokecenter, int n, long long int*movdef, long long int*compdef, long long int*movdes, long long int*compdes, clock_t *tempototal){
     clock_t tempo;
     tempo = clock();
     if (n>1){
@@ -224,10 +232,10 @@ void QuickSort(CentroPesquisa *Pokecenter, int n, long int*movdef, long int*comp
 
 
 void ImprimeCPSimples(CentroPesquisa *Pokecenter, FILE *fptr){
-    ImprimeLista(&Pokecenter->Simples);
+    //ImprimeLista(&Pokecenter->Simples);
     ImprimeListaFile(fptr, &Pokecenter->Simples);
 }
 void ImprimeCPSofisticado(CentroPesquisa *Pokecenter, FILE *fptr){
-    ImprimeLista(&Pokecenter->Simples);
-    ImprimeListaFile(fptr, &Pokecenter->Simples);
+    //ImprimeLista(&Pokecenter->Simples);
+    ImprimeListaFile(fptr, &Pokecenter->Sofisticado);
 }

@@ -12,7 +12,7 @@ int getPokeNome(TipoPokemon *pokemon, char *nomesaida) {
         }
     } else {
         printf("\nerro ao receber Nome do pokemon.\n");
-        return ERRO;
+        return 0;
     }
     return 1;
 }
@@ -23,7 +23,7 @@ int getPokeTipo(TipoPokemon *pokemon, char *tiposaida) {
         }
     } else {
         printf("\nerro ao receber Tipo do pokemon.\n");
-        return ERRO;
+        return 0;
     }
     return 1; // CORRECAO: faltava o return no caso de sucesso
 }
@@ -60,7 +60,7 @@ int LePokemon(FILE *arquivo, TipoPokemon *saida) {
     char Tipo[TAM_TIPO];
     int poder; 
     // %12s = no maximo 13 letras, deixando espaco para o '\0' pois o TAM_NOMEP = 13 e pokemons tem no maximo 12 letras.
-    if (fscanf(arquivo, "%d %12s %8s %d", &numero, Nome, Tipo, &poder) == 5) {
+    if (fscanf(arquivo, "%d %12s %8s %d", &numero, Nome, Tipo, &poder) == 4) {
         InicializaPokemon(saida,numero, Nome, Tipo, poder);
         return 1;
     } else {
@@ -68,8 +68,7 @@ int LePokemon(FILE *arquivo, TipoPokemon *saida) {
     }
 }
 
-int InicializaPokemon(TipoPokemon *pokemon,int numeroentrada, 
-                        char *nomeentrada, char *tipoentrada, int poderentrada) {
+int InicializaPokemon(TipoPokemon *pokemon,int numeroentrada, char *nomeentrada, char *tipoentrada, int poderentrada) {
     setPokeNumero(pokemon, numeroentrada);
     setPokeNome(pokemon, nomeentrada);
     setPokeTipo(pokemon, tipoentrada);
